@@ -1,0 +1,86 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pour Sholla 🎄</title>
+<meta name="claude:search" content="Une carte de Noël amoureuse en français : un chat pose des questions, un code secret ouvre une pluie de fleurs puis une lettre. Décor rose avec touches de Noël.">
+<link href="https://fonts.googleapis.com/css2?family=Gelasio&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{margin:0;height:100%}
+body{background:linear-gradient(135deg,#efb0d2,#f0c4d2 50%,#dc9ade) fixed;font-family:Gelasio,Georgia,serif;color:#6e2455;overflow-x:hidden}
+header{background:#a81d7c;text-align:center;padding:6px;position:relative;z-index:3}
+header button{background:none;padding:4px 10px;font-size:14px}
+button{font:16px Gelasio,Georgia,serif;border:0;border-radius:6px;background:#a81d7c;color:#fff;padding:11px 24px;margin:6px;cursor:pointer;transition:transform .3s,left .3s,top .3s}
+main{text-align:center;padding:40px 36px;max-width:420px;margin:auto}
+main>*{animation:fondu .5s both}
+@keyframes fondu{from{opacity:0;translate:0 10px}}
+p{font-size:21px;line-height:1.5}
+#chat{width:140px;animation:fondu .5s,saut 1.2s .5s ease-in-out infinite}
+@keyframes saut{50%{transform:translateY(-8px) rotate(3deg)}}
+#retour{position:fixed;left:8px;bottom:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));font-size:13px;z-index:6}
+[hidden]{display:none!important}
+#voile{position:fixed;inset:0;backdrop-filter:blur(6px);background:#80205040;display:flex;align-items:center;justify-content:center;z-index:4}
+#carte{background:#fbe3ee;border-radius:14px;padding:18px;text-align:center;width:250px;box-shadow:0 14px 40px #0004;animation:pop .35s}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+#pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#pad button{margin:0;background:#eeb8e0;color:#6e2455}
+#pad button:active{transform:scale(.9)}
+#dots{letter-spacing:8px;font-size:22px;margin:8px}
+.fl{position:fixed;font-size:120px;z-index:5;pointer-events:none;animation:fleur 2.6s both}
+@keyframes fleur{0%{transform:scale(0) rotate(-120deg)}30%,70%{transform:scale(1.3)}100%{transform:scale(1.6) rotate(60deg);opacity:0}}
+.lettre{text-align:left;animation:fondu 2s}
+.lettre p{line-height:2}mark{background:#fff6;color:#a3005f;font-weight:700;font-size:19px;padding:1px 4px;border-radius:4px}
+.lettre h1{text-align:center;font-weight:400}
+.lettre p{font-size:16px;overflow-wrap:anywhere}
+.n{position:fixed;top:-30px;pointer-events:none;animation:neige 9s linear infinite;color:#fff;z-index:2}
+@keyframes neige{to{transform:translateY(110vh) rotate(360deg)}}
+.deco{position:fixed;top:44px;bottom:0;width:28px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;font-size:22px;pointer-events:none}
+</style></head><body>
+<header><button id="son">♫ Activer le son</button></header>
+<div class="deco" style="left:2px"></div><div class="deco" style="right:2px"></div>
+<main id="m"></main><button id="retour" hidden>← Retour</button>
+<script>
+const $=i=>document.getElementById(i),m=$('m');
+document.querySelectorAll('.deco').forEach(d=>d.innerHTML=['🎄','🔔','🎁','⭐','🍬','🎄'].map(x=>`<span>${x}</span>`).join(''));
+for(let i=0;i<22;i++){const e=document.createElement('span');e.className='n';e.textContent='❄';const c=i%2?Math.random()*14:86+Math.random()*12;e.style.cssText=`left:${c}%;animation-delay:-${Math.random()*9}s;font-size:${10+Math.random()*14}px`;document.body.append(e)}
+function chat(h){const yeux={joie:'<path d="M50 72q9-12 18 0M92 72q9-12 18 0"/>',brille:'<g fill="#5a1a20"><circle cx="58" cy="72" r="15"/><circle cx="102" cy="72" r="15"/></g><g fill="#fff" stroke="none"><circle cx="63" cy="66" r="6"/><circle cx="107" cy="66" r="6"/><circle cx="53" cy="79" r="3"/><circle cx="97" cy="79" r="3"/></g>',blase:'<path d="M48 70h20M92 70h20"/><path d="M54 74h8M98 74h8"/>'}[h];
+return `<svg id="chat" viewBox="0 0 160 150" fill="none" stroke="#5a2a30" stroke-width="3" stroke-linecap="round"><path fill="#fff8f3" d="M30 60L28 18 60 35Q80 30 100 35L132 18 130 60Q145 125 80 128Q15 125 30 60Z"/>${yeux}<path d="M70 92q5 8 10 0q5 8 10 0M20 85l22 4M140 85l-22 4"/><path fill="#d3222a" stroke="none" d="M45 37Q75-12 122 22L104 38Q75 26 45 37Z"/><path stroke="#fff" stroke-width="10" d="M46 37Q75 25 108 39"/><circle cx="125" cy="23" r="9" fill="#fff" stroke="none"/></svg>`}
+let pile=[],ici=0,t;
+function montre(i){clearTimeout(t);document.querySelectorAll('#voile,.fl').forEach(e=>e.remove());ici=i;$('retour').hidden=!pile.length;scrollTo(0,0);ecrans[i]()}
+function va(i){pile.push(ici);montre(i)}
+$('retour').onclick=()=>montre(pile.pop()||0);
+function vue(h,texte,b){m.innerHTML=chat(h)+`<p>${texte}</p><div>${b}</div>`}
+const B=(id,x)=>`<button id="${id}">${x}</button>`;
+function ouinon(texte,suite,k){vue('brille',texte,B('o','oui')+B('n','non'));let z=0;$('o').onclick=()=>va(suite);
+$('n').onclick=()=>{if(!k)return va(2);z++;$('o').style.transform=`scale(${1+z*.25})`;$('n').style.transform=`scale(${1-z*.3})`;if(z>2)$('n').hidden=true}}
+function fuite(h,texte,i){vue(h,texte,B('o','oui'));const o=$('o'),p=[[0,0],[-90,0],[90,40],[0,90]],de=`translate(${p[i-5][0]}px,${p[i-5][1]}px)`,a=`translate(${p[i-4][0]}px,${p[i-4][1]}px)`;
+o.parentNode.style.animation='none';o.style.transition='none';o.style.transform=a;o.animate([{transform:de},{transform:a}],{duration:350,easing:'ease-out'});o.onclick=()=>va(i+1)}
+const ecrans=[
+()=>{vue('joie','Salut Sholla !!',B('a','Chaluttttttttt'));$('a').onclick=()=>{son(true);va(1)}},
+()=>ouinon('J’espère que t’as bien dormi Sholla, tu veux bien voir mon cadeau de Noël ?..',3),
+()=>{vue('blase','no no no<br>t’as vraiment cru que t’avais le choix ??',B('a','réessayer'));$('a').onclick=()=>va(3)},
+()=>ouinon('tu veux voir mon cadeau hein ? ^^',4,true),
+()=>{vue('joie','ahah.. il est un peu joueur désolé',B('o','oui'));$('o').onclick=()=>va(5)},
+()=>fuite('blase','t’es pas très douée hein...',5),
+()=>fuite('blase','c’est pas avec ce niveau que tu pourras me battre',6),
+()=>fuite('brille','allez, j’en suis sûr que cette fois c’est la bonne tu peux le faire !',7),
+()=>{vue('joie','bravo !!!',B('a','ouvrir la lettre !'));$('a').onclick=code},
+lettre];
+function code(){let s='';const v=document.createElement('div');v.id='voile';document.body.append(v);
+function clavier(){s='';v.innerHTML='<div id="carte">'+B('x','×')+'<h2>Un petit secret ♡</h2><small>Entre le code à 4 chiffres</small><div id="dots">○○○○</div><div id="pad">'+[1,2,3,4,5,6,7,8,9,'C',0,'⌫'].map(k=>`<button data-k="${k}">${k}</button>`).join('')+'</div></div>';
+$('x').onclick=()=>v.remove();
+$('pad').onclick=e=>{const k=e.target.dataset.k;if(k===undefined||s.length>3)return;s=k==='C'?'':k==='⌫'?s.slice(0,-1):s+k;$('dots').textContent='●'.repeat(s.length)+'○'.repeat(4-s.length);if(s.length<4)return;
+if(s==='1608'){v.remove();for(let i=0;i<48;i++){const f=document.createElement('span');f.className='fl';f.textContent=i%9?'🌸':'🌺';f.style.cssText=`left:${(i%6)*19-12}%;top:${(i>>3)*18-10}%;animation-delay:${Math.random()*.5}s`;document.body.append(f)}t=setTimeout(()=>{pile.push(8);ici=9;lettre();$('retour').hidden=false;t=setTimeout(()=>document.querySelectorAll('.fl').forEach(f=>f.remove()),1800)},1300)}
+else{v.innerHTML='<div id="carte">'+chat('blase')+'<p>Tss Sholla… c’est pas ça ! Réessaie 🙈</p>'+B('r','réessayer')+'</div>';$('r').onclick=clavier}}}
+clavier()}
+function lettre(){let g=7;const h=n=>(g=g*31%101)%n;
+const bruit=()=>Array.from({length:4+h(6)},()=>'m'.repeat(2+h(8))+(h(7)?'':',')).join(' ');
+const mots='Joyeux Noël 🎉|Sache que|même si|à cause des cours|on arrive plus trop|à se parler,|je pense à toi|tous les jours 🦧🦧🦧|(d’ailleurs|tu devras m’expliquer|ce que tu m’as fait 🤸🏿‍♂️🤸🏿‍♂️🤸🏿‍♂️).|Je t’aime fort ✨🖤'.split('|');
+m.innerHTML=`<div class="lettre"><h1>Pour Sholla ♡</h1><p>${mots.map(x=>bruit()+' <mark>'+x+'</mark> ').join('')+bruit()}.</p><p>De la part de Jériel</p><p style="text-align:right;font-size:64px">💑</p></div>`}
+// Canon de Pachelbel (domaine public), en arpèges doux
+let ac,h,n=0;const acc=[[146.8,370,440,587],[110,330,440,554],[123.5,370,494,587],[92.5,370,440,554],[98,392,494,587],[73.4,370,440,587],[98,392,494,587],[110,330,440,554]];
+function note(f,d,v){const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(.001,a);g.gain.linearRampToValueAtTime(v,a+.08);g.gain.exponentialRampToValueAtTime(.001,a+d);o.connect(g).connect(ac.destination);o.start();o.stop(a+d)}
+function son(on){clearInterval(h);h=on?1:0;$('son').textContent=on?'♫ Couper le son':'♫ Activer le son';if(!on)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+h=setInterval(()=>{const c=acc[(n>>3)%8],i=n%8;if(!i)note(c[0],3,.12);note(c[[1,2,3,2,1,2,3,2][i]],1.2,.08);n++},380)}
+$('son').onclick=()=>son(!h);
+montre(0);
+</script></body></html>
