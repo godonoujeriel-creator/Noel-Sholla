@@ -74,7 +74,7 @@ else{v.innerHTML='<div id="carte">'+chat('blase')+'<p>Tss Sholla… c’est pas 
 clavier()}
 function lettre(){let g=7;const h=n=>(g=g*31%101)%n;
 const bruit=()=>Array.from({length:4+h(6)},()=>'m'.repeat(2+h(8))+(h(7)?'':',')).join(' ');
-const mots='Joyeux Noël 🎉|Sache que|même si|à cause des cours|on arrive plus trop|à se parler,|je pense à toi|tous les jours 🦧🦧🦧|(d’ailleurs|tu devras m’expliquer|ce que tu m’as fait 🤸🏿‍♂️🤸🏿‍♂️🤸🏿‍♂️).|Je t’aime fort ✨🖤'.split('|');
+const mots='Joyeux Noël 🎉|Sache que|même si|à cause des cours|on arrive plus trop|à se parler,|je pense à toi|tous les jours 🦧🦧🦧|(d’ailleurs|tu devras m’expliquer|ce que tu m’as fait 🤸🏿‍♂️🤸🏿‍♂️🤸🏿‍♂️).|T'es ma meilleure rencontre de 2026 et |Je t’aime fort ✨🖤'.split('|');
 m.innerHTML=`<div class="lettre"><h1>Pour Sholla ♡</h1><p>${mots.map(x=>bruit()+' <mark>'+x+'</mark> ').join('')+bruit()}.</p><p>De la part de Jériel</p><p style="text-align:right;font-size:64px">💑</p></div>`}
 // Canon de Pachelbel (domaine public), en arpèges doux
 let ac,h,n=0;const acc=[[146.8,370,440,587],[110,330,440,554],[123.5,370,494,587],[92.5,370,440,554],[98,392,494,587],[73.4,370,440,587],[98,392,494,587],[110,330,440,554]];
